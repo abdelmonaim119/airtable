@@ -1,0 +1,14 @@
+Timestamp: 2026-02-17T15:31:14+01:00
+Process: node listening on port 9120
+
+Command: ss -ltnp | rg ':9120'
+LISTEN 0 511 *:9120 *:* users:(("node",pid=265064,fd=22))
+
+Command: curl -k -I https://localhost:9120/__runFrame/ping
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: text/plain; charset=utf-8
+
+Command: curl -k -s https://localhost:9120/__runFrame/bundleStatus
+{"status":"ready"}
